@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Formats & Gallery | Tutor Admin</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Sticky Admin Header -->
+    <header class="navbar-sticky">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="brand-avatar">V</div>
+                    <div>
+                        <span class="font-serif font-bold text-lg tracking-wider block leading-none text-amber-50">TUTOR DASHBOARD</span>
+                        <span class="text-[10px] tracking-[0.2em] text-amber-400 uppercase font-medium">Tune Into Talent Admin</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="{{ url_for('home') }}" target="_blank" class="text-xs font-semibold text-slate-300 hover:text-amber-400 transition-colors">
+                        <i class="fa-solid fa-globe mr-1"></i> View Live Site
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="px-4 py-2 rounded-full border border-red-500/40 text-red-400 hover:bg-red-500 hover:text-white text-xs font-bold uppercase transition-all">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full flex-grow space-y-12">
+        
+        <!-- Flash Alert Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="space-y-2">
+              {% for category, message in messages %}
+                <div class="px-4 py-3 rounded-xl text-xs font-semibold border {% if category == 'danger' %} bg-red-950/60 border-red-500/40 text-red-300 {% else %} bg-emerald-950/60 border-emerald-500/40 text-emerald-300 {% endif %}">
+                    {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- FORM 1: Add New Class Format -->
+            <div class="lg:col-span-6">
+                <div class="glass-card p-6 sm:p-8 border border-amber-500/30">
+                    <h2 class="font-serif text-xl font-bold text-amber-50 mb-2">
+                        <i class="fa-solid fa-plus-circle text-amber-400 mr-2"></i> Add New Class Format
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-6">Create a new learning structure and tuition fee configuration in Turso database.</p>
+
+                    <form action="{{ url_for('manage_formats') }}" method="POST" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Format Title</label>
+                            <input type="text" name="title" required placeholder="e.g., 1-on-1 Individual Class"
+                                   class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Instrument / Subject</label>
+                                <input type="text" name="instrument" required placeholder="e.g., Vocal / Pitching"
+                                       class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Delivery Mode</label>
+                                <select name="delivery_mode" class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                                    <option value="Online 1-on-1">Online 1-on-1</option>
+                                    <option value="Small Duo Batch">Small Duo Batch</option>
+                                    <option value="Group Workshop">Group Workshop</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Class Frequency</label>
+                            <input type="text" name="frequency" required placeholder="e.g., 2 Classes / Week (8 Monthly)"
+                                   class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Monthly Fee (₹)</label>
+                                <input type="number" step="0.01" name="monthly_fee" required placeholder="3500"
+                                       class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Admission Fee (₹)</label>
+                                <input type="number" step="0.01" name="admission_fee" value="500.00"
+                                       class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Description</label>
+                            <textarea name="description" rows="3" required placeholder="Short summary of class benefits..."
+                                      class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-amber-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-widest uppercase transition-all">
+                            Save Class Format
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FORM 2: Upload Media to Gallery -->
+            <div class="lg:col-span-6">
+                <div class="glass-card p-6 sm:p-8 border border-teal-500/30">
+                    <h2 class="font-serif text-xl font-bold text-teal-300 mb-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-teal-400 mr-2"></i> Upload Photo or Video
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-6">Add media files directly to the student performance showcase gallery.</p>
+
+                    <form action="{{ url_for('upload_media') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Media Title</label>
+                            <input type="text" name="title" required placeholder="e.g., Annual Student Recital"
+                                   class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Media Type</label>
+                                <select name="media_type" class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:outline-none">
+                                    <option value="image">Image (JPG, PNG, GIF)</option>
+                                    <option value="video">Video (MP4, WEBM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Select File</label>
+                                <input type="file" name="file" required
+                                       class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-teal-900/60 file:text-teal-300 hover:file:bg-teal-800">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Caption / Description</label>
+                            <input type="text" name="caption" placeholder="e.g., Live Carnatic performance recording"
+                                   class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl px-4 py-2.5 text-sm focus:border-teal-500 focus:outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs tracking-widest uppercase transition-all shadow-lg shadow-teal-900/30">
+                            Upload Media to Gallery
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LIST: Active Class Formats -->
+        <div class="glass-card p-6 sm:p-8">
+            <h3 class="font-serif text-xl font-bold text-amber-50 mb-6">Existing Class Formats in Turso DB</h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="bg-slate-900/80 text-amber-400 uppercase tracking-wider font-bold">
+                        <tr>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Instrument</th>
+                            <th class="p-3">Mode</th>
+                            <th class="p-3">Frequency</th>
+                            <th class="p-3">Monthly Fee</th>
+                            <th class="p-3">Admission Fee</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        {% for f in formats %}
+                            <tr class="hover:bg-slate-900/40">
+                                <td class="p-3 font-semibold text-amber-50">{{ f['title'] }}</td>
+                                <td class="p-3">{{ f['instrument'] }}</td>
+                                <td class="p-3"><span class="px-2 py-1 rounded bg-teal-950 text-teal-300 border border-teal-800/40">{{ f['delivery_mode'] }}</span></td>
+                                <td class="p-3">{{ f['frequency'] }}</td>
+                                <td class="p-3 font-bold text-amber-400">₹{{ f['monthly_fee'] }}</td>
+                                <td class="p-3">₹{{ f['admission_fee'] }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="p-4 text-center text-slate-500">No class formats found in Turso database yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-container py-6 text-center text-xs text-slate-500">
+        © Tune Into Talent Admin Portal
+    </footer>
+
+</body>
+</html>

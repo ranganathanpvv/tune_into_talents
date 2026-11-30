@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Portal Login | Tune Into Talent</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="antialiased min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass-card w-full max-w-md p-8 sm:p-10 border border-amber-500/30 shadow-2xl">
+        
+        <!-- Header / Logo -->
+        <div class="text-center mb-8">
+            <div class="brand-avatar mx-auto mb-4">V</div>
+            <h1 class="font-serif text-2xl font-bold text-amber-50">Tutor Portal</h1>
+            <p class="text-xs text-amber-400 font-medium uppercase tracking-widest mt-1">Tune Into Talent Admin</p>
+        </div>
+
+        <!-- Flask Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="mb-6 space-y-2">
+              {% for category, message in messages %}
+                <div class="px-4 py-3 rounded-lg text-xs font-semibold border {% if category == 'danger' %} bg-red-950/60 border-red-500/40 text-red-300 {% else %} bg-emerald-950/60 border-emerald-500/40 text-emerald-300 {% endif %}">
+                    {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Login Form -->
+        <form action="{{ url_for('login') }}" method="POST" class="space-y-6">
+            <div>
+                <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Username</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 text-sm">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Enter your username"
+                           class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-amber-500 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 text-sm">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Enter your password"
+                           class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-amber-500 focus:outline-none transition-colors">
+                </div>
+            </div>
+
+            <button type="submit" 
+                    class="w-full py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-widest uppercase transition-all shadow-lg shadow-amber-500/20">
+                Log In <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+            <a href="{{ url_for('home') }}" class="text-xs text-slate-400 hover:text-amber-400 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Back to Main Site
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
