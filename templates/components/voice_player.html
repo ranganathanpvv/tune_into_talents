@@ -1,0 +1,16 @@
+<section id="mentor-voice" class="section mentor-voice" hidden data-static-root="{{ url_for('static', filename='') }}">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">A moment of music</div>
+      <h2>Listen to your mentor.</h2>
+      <p>Discover the voice behind your musical journey.</p>
+    </div>
+    <div class="voice-card">
+      <h3 class="voice-title"></h3><p class="voice-description"></p>
+      <canvas class="voice-wave" aria-hidden="true"></canvas>
+      <label class="voice-choice-label" hidden>Choose a recording <select class="voice-choice"></select></label>
+      <audio class="voice-audio" controls preload="none"></audio>
+      <p class="voice-status" role="status"></p>
+    </div>
+  </div>
+</section>

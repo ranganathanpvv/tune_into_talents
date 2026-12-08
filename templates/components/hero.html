@@ -1,0 +1,22 @@
+<section id="home" class="hero-container cinematic-hero" aria-labelledby="hero-title">
+    <div class="hero-scene" aria-hidden="true">
+        <div class="hero-rings"></div>
+        <div class="hero-parallax">
+            <span class="hero-note hero-note-left">♪</span>
+            <span class="hero-note hero-note-right">𝄞</span>
+            <span class="hero-note hero-note-bottom">♫</span>
+            <svg class="hero-staff" viewBox="0 0 800 180" preserveAspectRatio="none" fill="none">
+                {% for offset in [0, 12, 24, 36, 48] %}
+                <path transform="translate(0 {{ offset }})" d="M-20 85 Q180 -15 400 85 T820 65" />
+                {% endfor %}
+            </svg>
+        </div>
+    </div>
+    <div class="hero-copy">
+        <p class="hero-kicker">Discover your inner melody</p>
+        <h1 id="hero-title">Every voice<br>has a <em>story.</em></h1>
+        <p class="hero-description">Discover yours through the timeless beauty of music.</p>
+        <a class="hero-journey" href="#about" data-journey>Explore your musical journey</a>
+        <a class="hero-scroll" href="#about" data-journey>Scroll to discover <span aria-hidden="true">↓</span></a>
+    </div>
+</section>

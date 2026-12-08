@@ -1,0 +1,29 @@
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: transparent;
+    /* color: var(--white); */
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    border: 1px solid var(--cream);
+}
+
+.btn:hover {
+    transition: var(--transition-standard);
+    border: 2px solid var(--gold-primary);
+}
+
+.btn.secondary {
+    background: var(--cream);
+    color: var(--teal-accent);
+}
+
+.btn.secondary:hover {
+    background: var(--gold-primary);
+    color: var(--white);
+    transition: var(--transition-standard);
+}
+

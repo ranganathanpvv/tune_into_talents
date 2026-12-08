@@ -1,0 +1,32 @@
+/* Phase 2.3: isolated gallery styles */
+.mentor-gallery { width: 100%; max-width: 440px; }
+.mentor-stage { position: relative; perspective: 800px; touch-action: pan-y; }
+.mentor-enhanced .mentor-stage { height: clamp(240px, 76vw, 365px); overflow: hidden; }
+.mentor-gallery [hidden] { display: none !important; }
+.mentor-card { position: absolute; left: 21%; top: 5%; width: 58%; height: 86%; padding: 0; border: 5px solid var(--white); border-radius: 16px; overflow: hidden; background: var(--panel-bg); box-shadow: 0 12px 24px rgba(16,43,72,.18); transition: transform .22s ease-out; cursor: pointer; }
+.mentor-card:only-of-type { left: 12%; width: 76%; }
+.mentor-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mentor-controls, .mentor-dots { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.mentor-controls button { min-width: 44px; min-height: 44px; border: 1px solid var(--panel-border); border-radius: 50%; color: var(--teal-accent); background: var(--white); }
+.mentor-dots { flex-wrap: wrap; }
+.mentor-dots button { min-width: 28px; min-height: 44px; border: 0; background: transparent; position: relative; }
+.mentor-dots button::after { content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-primary); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.mentor-dots button[aria-pressed=true]::after { background: var(--teal-accent); width: 13px; height: 13px; }
+.mentor-hint { text-align: center; font-size: 12px; color: var(--muted); margin: 8px 0; }
+.mentor-role { font-style: italic; font-size: 11px; font-weight: 700; }
+.mentor-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mentor-gallery button:focus-visible { outline: 3px solid var(--teal-accent); outline-offset: 2px; }
+.mentor-reveal.mentor-revealed { animation: mentor-reveal .55s ease-out both; }
+.mentor-revealed:nth-child(2) { animation-delay: .07s; }
+.mentor-revealed:nth-child(3) { animation-delay: .14s; }
+.mentor-revealed:nth-child(4) { animation-delay: .21s; }
+@keyframes mentor-reveal { from { opacity: .35; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mentor-card { transition: none; } .mentor-reveal.mentor-revealed { animation: none; } }
+
+/* Phase 2.6.1: fixed three-position indicator, independent of photo count. */
+.mentor-controls { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 8px; align-items: center; max-width: 240px; margin: 0 auto; }
+.mentor-controls > button { width: 44px; height: 44px; padding: 0; }
+.mentor-dots { flex-wrap: nowrap; gap: 10px; min-width: 0; }
+.mentor-dot { display: block; flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--gold-primary); opacity: .55; filter: blur(.6px); }
+.mentor-dot.active { flex-basis: 12px; height: 12px; background: var(--teal-accent); opacity: 1; filter: none; }
+.mentor-gallery .mentor-hint { margin: 4px 0 8px; }

@@ -1,0 +1,13 @@
+/* Responsive Styles */
+@media (max-width: 768px) {
+
+    .about-grid,
+    .course-grid,
+    .formats {
+        grid-template-columns: 1fr;
+    }
+
+    .credentials {
+        grid-template-columns: 1fr;
+    }
+}

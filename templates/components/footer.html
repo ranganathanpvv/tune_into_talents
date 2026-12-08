@@ -1,0 +1,14 @@
+    <!-- 8. FOOTER & CONTACT -->
+    <footer class="footer">
+        <div class="wrap text-center space-y-2">
+            <div class="flex justify-center items-center gap-5 mb-3">
+                {% if instagram_url %}<a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram"><svg class="site-icon fa-brands fa-instagram text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.5 6.5h.01"/></svg> Instagram</a>{% endif %}
+                {% if whatsapp_phone %}<a href="https://wa.me/{{ whatsapp_phone }}" target="_blank"
+                    rel="noopener noreferrer" aria-label="WhatsApp"><svg class="site-icon fa-brands fa-whatsapp text-2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6a8.5 8.5 0 1 1 16.3-3.9ZM8 7l-1 1c0 4 4 8 8 8l1-2-3-1-1 1c-2-1-3-2-3-4l1-1-1-2Z"/></svg>
+                    WhatsApp</a>{% endif %}
+            </div>
+            <p>&copy; 2026 Tune Into Talent · Online Vocal Classes. All rights reserved.</p>
+        </div>
+    </footer>
+

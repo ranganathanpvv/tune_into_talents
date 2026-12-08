@@ -1,0 +1,4 @@
+# Phase 2.5 — Learning and booking experience
+Merge templates, static and docs into the validated Phase 2.4.1 project. No backend, database, media or existing audio/animation settings are included. Back up local changes before replacing files.
+Four original courses and two original class formats are preserved. Course numbering removed; scroll entry animation is independent of hover. Fee enquiries remain WhatsApp-based. Demo label uses the existing navbar price ₹199; confirm with the academy before production. No payment or booking confirmation is implemented. Final CTA opens WhatsApp. The existing Popular Choice label is retained from the original template; verify with mentor if needed.
+Motion can be disabled in static/js/animations/learning-motion.js. Styling is isolated in static/css/components/learning-experience.css. Reduced-motion preference disables entry motion. Test on actual mobile, verify all WhatsApp links and existing features.

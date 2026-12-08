@@ -1,0 +1,2 @@
+# Visual harmony
+Merge static and docs into the Phase 2.4 project. No media settings are replaced. Shared homepage gradient, restrained animated edge ribbons, cream sticky navbar and compact voice player. Disable edge ribbons via harmonySettings.sideMotion in visual-harmony.js. Native select option rendering varies by OS. Existing recording errors are not fixed by styling; verify the enabled file exists and is playable. Test single and multiple recordings, mobile overflow, menu, scrolling and reduced motion.

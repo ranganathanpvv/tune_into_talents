@@ -1,0 +1,19 @@
+/* Homepage accessibility and narrow-screen refinements */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 9999; padding: 12px 18px; background: #216869; color: #fff; border-radius: 8px; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+:where(a,button,select,input):focus-visible { outline: 3px solid #216869 !important; outline-offset: 3px; }
+#main-content { min-width: 0; }
+#main-content:focus { outline: none; }
+#mobile-menu-btn { min-width: 44px; min-height: 44px; }
+.mentor-dots button { min-width: 44px; }
+.voice-audio { max-width: 100%; }
+@media (max-width: 420px) { .swara-keys { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } .tune-harmony .harmony-edge svg { animation: none !important; } }
+
+/* Readable gold and self-contained homepage icons. */
+.tune-harmony { --gold-text: #765b26; }
+.tune-harmony .brand-tagline, .tune-harmony .credential-gold, .tune-harmony .role { color: var(--gold-text); }
+.tune-harmony .cta-btn-demo { background-color: #765b26; }
+.tune-harmony .cta-btn-demo:hover { background-color: #62491d; }
+.site-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; flex-shrink: 0; }
+.cinematic-hero h1 em { color: #765b26; }
