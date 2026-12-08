@@ -1,0 +1,11 @@
+/* Homepage accessibility and narrow-screen refinements */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 9999; padding: 12px 18px; background: #216869; color: #fff; border-radius: 8px; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+:where(a,button,select,input):focus-visible { outline: 3px solid #216869 !important; outline-offset: 3px; }
+#main-content { min-width: 0; }
+#main-content:focus { outline: none; }
+#mobile-menu-btn { min-width: 44px; min-height: 44px; }
+.mentor-dots button { min-width: 44px; }
+.voice-audio { max-width: 100%; }
+@media (max-width: 420px) { .swara-keys { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } .tune-harmony .harmony-edge svg { animation: none !important; } }

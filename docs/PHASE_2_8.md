@@ -1,0 +1,2 @@
+# Phase 2.8 - Floating social buttons
+Merge templates and static into the project. If style.css has local changes, append only the new floating-social.css import instead of replacing it. Existing sticky_booking.html include remains unchanged. Existing validated whatsapp_phone and instagram_url context variables are reused; absent values hide the corresponding link. No JS, audio, database or environment changes. Test links, 320px layout, footer clearance, keyboard focus and reduced motion locally. Final mentor media validation remains pending.

@@ -1,0 +1,3 @@
+# Phase 2.3 - Mentor gallery
+Merge this patch over validated Phase 2.2. No backend, database, swara settings or existing images are replaced.
+Only the existing tutor-pic.jpg is enabled initially. Add approved photos under static/images/mentor/ and enable their entries in static/js/animations/mentor-settings.js. Three cards appear when three or more photos are enabled; two photos show two cards. Do not publish missing paths. The original image is the fallback for failed loads. Adjust object position per photo. No JavaScript or HTML changes needed to add entries. Keep all existing credentials. Test scroll, swipe, buttons, keyboard, reduced motion and narrow screens. No actual browser test was performed in the build environment.

@@ -1,0 +1,25 @@
+{% if whatsapp_phone or instagram_url %}
+<nav class="floating-social" aria-label="Social and demo enquiries">
+    <button type="button" class="floating-social__toggle" aria-expanded="false" aria-controls="floating-social-links" aria-label="Open social links" hidden>
+        {% if whatsapp_phone %}<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>{% endif %}
+        {% if instagram_url %}<i class="fa-brands fa-instagram" aria-hidden="true"></i>{% endif %}
+    </button>
+    <div class="floating-social__links" id="floating-social-links">
+    {% if whatsapp_phone %}
+    <a class="floating-social__link floating-social__link--whatsapp"
+       href="https://wa.me/{{ whatsapp_phone }}?text=Hello%20Vaishali%20Ma%27am%2C%20I%20would%20like%20to%20enquire%20about%20a%20Demo%20Class%21"
+       target="_blank" rel="noopener noreferrer" aria-label="Request a demo class on WhatsApp" title="Request a demo class">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+    {% if instagram_url %}
+    <a class="floating-social__link floating-social__link--instagram"
+       href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Visit Tune Into Talent on Instagram" title="Visit Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+    </div>
+</nav>
+<script type="module" src="{{ url_for('static', filename='js/components/floating-social.js') }}"></script>
+{% endif %}

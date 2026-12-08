@@ -1,0 +1,75 @@
+    <!-- Header above navbar -->
+    <!-- <div class="topbar">
+        <h3>ONLINE VOCAL CLASSES · DEMO @ ₹199/-</h3>
+    </div> -->
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="navbar-sticky">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="brand-avatar">
+                        <img src="{{ url_for('static', filename='tune_into_talent_logo.jpg') }}"
+                            alt="Tune Into Talent Logo" class="brand-logo-img">
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg tracking-wider block leading-none text-[#2d7779]">
+                            TUNE <span style="color: var(--gold-primary)">INTO</span> TALENT
+                        </span>
+                        <span class="text-[10px] tracking-[0.2em] text-[#b99a57] uppercase font-bold block mt-1">Online
+                            Music Class</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#courses" class="nav-link">Courses</a>
+                    <a href="#formats" class="nav-link">Class Formats</a>
+                    <!-- <a href="#gallery" class="nav-link">Gallery</a> -->
+                    <a class="cta-btn-demo"
+                        href="https://wa.me/{{ whatsapp_phone }}?text=Hello%20Vaishali%20Ma'am,%20I%20would%20like%20to%20enquire%20about%20a%20Demo%20Class!"
+                        target="_blank" rel="noopener noreferrer">
+                        Demo @ ₹199/-
+                    </a>
+                </nav>
+
+                <!-- Mobile Toggle -->
+                <div class="flex items-center gap-4 md:hidden">
+                    <button id="mobile-menu-btn" class="mobile-toggle-btn focus:outline-none"
+                        aria-label="Toggle Navigation" aria-controls="mobile-menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="mobile-dropdown-menu hidden md:hidden">
+                <a href="#about" class="mobile-nav-link">
+                    <span>About Faculty</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </a>
+                <a href="#courses" class="mobile-nav-link">
+                    <span>Courses</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </a>
+                <a href="#formats" class="mobile-nav-link">
+                    <span>Class Formats</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </a>
+                <!-- <a href="#gallery" class="mobile-nav-link">
+                    <span>Gallery</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </a> -->
+
+                <a href="https://wa.me/{{ whatsapp_phone }}?text=Hello%20Vaishali%20Ma'am,%20I%20would%20like%20to%20enquire%20about%20a%20Demo%20Class!"
+                    target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-nav-link-book">
+                    <span>Book Demo Class @ ₹199/-</span>
+                    <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+

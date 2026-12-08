@@ -1,0 +1,44 @@
+.ambient-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .45rem; min-width: 44px; min-height: 44px; flex: 0 0 auto;
+    padding: 0 .7rem; border: 1px solid #b99a57; border-radius: 999px;
+    color: #216869; background: #fbf8ef; cursor: pointer; font-size: .78rem;
+    font-weight: 600; margin-inline: .35rem;
+}
+.ambient-toggle[aria-pressed="true"] { background: #216869; color: #fffdf7; }
+.ambient-toggle[data-paused="true"] { background: #fbf8ef; color: #216869; border-style: dashed; }
+.ambient-toggle:focus-visible { outline: 2px solid #216869; outline-offset: 3px; }
+@media(max-width: 767px) {
+    .ambient-toggle { padding: 0; margin-inline: 0; }
+    .ambient-toggle .ambient-label { display: none; }
+    .navbar-sticky .ambient-toggle { margin-left: auto; }
+    .navbar-sticky .ambient-toggle + div { gap: 0; }
+}
+@media(max-width: 380px) {
+    .navbar-sticky .brand-avatar { width: 40px; height: 40px; }
+    .navbar-sticky .brand-avatar + div > span:first-child { font-size: 13px; }
+    .navbar-sticky .brand-avatar + div > span:last-child { font-size: 8px; letter-spacing: .12em; }
+    .navbar-sticky .brand-avatar { margin-right: -5px; }
+}
+.shruti-explore[hidden] { display:none; }
+.shruti-explore { max-width:420px; margin:18px auto 0; padding:14px; border:1px solid #b99a5766; border-radius:16px; background:#fbf8efdd; }
+.shruti-choices { display:flex; justify-content:center; gap:8px; margin:8px 0; }
+.shruti-choices button,.shruti-listen { min-height:44px; border:1px solid #216869; border-radius:999px; padding:8px 18px; color:#216869; background:#fbf8ef; font-weight:600; cursor:pointer; }
+.shruti-choices button[aria-pressed=true],.shruti-listen[aria-pressed=true] { background:#216869; color:#fffdf7; }
+.shruti-explore button:focus-visible { outline:2px solid #216869; outline-offset:3px; }
+.swara-section .shruti-feedback { font-size:12px; margin-top:6px; }
+.swara-section .shruti-explainer { max-width:540px; margin-inline:auto; }
+#swara.swara-section {padding:clamp(38px,5vw,64px) 16px;}
+#swara .swara-content {max-width:720px;}
+#swara h2 {margin:8px 0 10px;}
+#swara .shruti-explainer {max-width:650px;line-height:1.55;margin:0 auto 18px;}
+.sound-console {max-width:590px;margin:auto;padding:16px 18px 12px;border:1px solid #b99a5770;border-radius:22px;background:#fbf8efe8;box-shadow:0 12px 30px #21686912;}
+#swara .shruti-explore:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:none;margin:0;padding:0 0 12px;border:0;border-bottom:1px solid #b99a5740;border-radius:0;background:none;}
+#swara .shruti-choices {margin:0;gap:5px;}
+#swara .shruti-choices button,#swara .shruti-listen {padding:6px 12px;min-width:44px;min-height:44px;font-size:13px;}
+#swara .shruti-caption {font-size:13px;font-weight:600;color:#216869;}
+#swara .shruti-feedback {flex-basis:100%;font-size:11px;margin:0;line-height:1.3;}
+#swara .swara-display {height:64px;font-size:42px;}
+#swara .swara-keys {margin:4px auto 10px;}
+#swara .swara-status {margin:0;min-height:24px;font-size:13px;}
+@media(max-width:420px){.sound-console{padding:12px 10px;} #swara .shruti-caption{flex-basis:100%;} #swara .shruti-listen{padding-inline:10px;} }

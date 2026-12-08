@@ -1,0 +1,14 @@
+    <!-- 8. FOOTER & CONTACT -->
+    <footer class="footer">
+        <div class="wrap text-center space-y-2">
+            <div class="flex justify-center items-center gap-5 mb-3">
+                {% if instagram_url %}<a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram"><i class="fa-brands fa-instagram text-2xl"></i> Instagram</a>{% endif %}
+                {% if whatsapp_phone %}<a href="https://wa.me/{{ whatsapp_phone }}" target="_blank"
+                    rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp text-2xl"></i>
+                    WhatsApp</a>{% endif %}
+            </div>
+            <p>&copy; 2026 Tune Into Talent · Online Vocal Classes. All rights reserved.</p>
+        </div>
+    </footer>
+

@@ -1,0 +1,24 @@
+<section id="swara" class="swara-section" aria-labelledby="swara-title">
+    <canvas class="swara-waves" aria-hidden="true"></canvas>
+    <div class="swara-content">
+        <p class="swara-kicker">The joy of sound</p>
+        <h2 id="swara-title">Find your first note.</h2>
+        <p class="shruti-explainer"><strong>Shruti sets the stage. Swaras do the singing.</strong><br>Choose a reference pitch (shruti), then play the notes (swaras) that make a melody.</p>
+        <div class="sound-console">
+        <div class="shruti-explore" hidden>
+            <span class="shruti-caption">Shruti</span>
+            <div class="shruti-choices" role="group" aria-label="Choose reference pitch"></div>
+            <button type="button" class="shruti-listen" aria-pressed="false">Listen</button>
+            <span class="shruti-feedback" role="status"></span>
+        </div>
+        <div class="swara-display" aria-hidden="true">Sa</div>
+        <div class="swara-keys" role="group" aria-label="Play a musical note">
+            {% for note in ['Sa', 'Ri', 'Ga', 'Ma', 'Pa', 'Da', 'Ni', 'Sa'] %}
+            <button type="button" data-swara="{{ loop.index0 }}" aria-label="Play {{ note }}{% if loop.last %}, upper octave{% endif %}" aria-pressed="false" disabled>{{ note }}{% if loop.last %}<span aria-hidden="true">&#775;</span>{% endif %}</button>
+            {% endfor %}
+        </div>
+        <p class="swara-status" role="status">Music begins with a single note.</p>
+        </div>
+        <noscript><p>Enable JavaScript to play the notes.</p></noscript>
+    </div>
+</section>

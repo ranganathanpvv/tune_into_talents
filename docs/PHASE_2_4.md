@@ -1,0 +1,3 @@
+# Phase 2.4 — Mentor recording
+Merge patch folders into validated Phase 2.3. No database or environment changes.
+Place a permitted mentor MP3 in static/audio/mentor/introduction.mp3 and enable its entry in static/js/audio/voice-settings.js. Paths are relative to static, not prefixed with static/. Add entries for more recordings. With no enabled recordings the section is hidden. Native audio controls support play, pause and seeking. Waveform uses Web Audio time-domain samples, not pitch analysis. Swara and mentor playback interrupt each other. No autoplay. Mobile browser audio and waveform behavior must be tested locally. iOS may ignore programmatic volume. Ambient shruti remains deferred.

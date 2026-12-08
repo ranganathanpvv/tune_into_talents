@@ -1,0 +1,60 @@
+.floating-social {
+    --social-whatsapp: #128c7e;
+    --social-instagram: #e1306c;
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 49;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.floating-social__toggle, .floating-social__links {
+    background: rgba(255,253,247,.55);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    border: 1px solid #b99a5766;
+    border-radius: 999px;
+    box-shadow: 0 2px 10px #102b4810;
+}
+.floating-social__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 21px;
+    cursor: pointer;
+}
+.floating-social__toggle .fa-whatsapp { color: var(--social-whatsapp); }
+.floating-social__toggle .fa-instagram { color: var(--social-instagram); }
+.floating-social__links { display: flex; gap: 6px; padding: 3px; }
+.floating-social__link {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border-radius: 50%; color: white; font-size: 23px; text-decoration: none;
+    transition: transform .25s ease;
+}
+.floating-social__link--whatsapp { background: var(--social-whatsapp); }
+.floating-social__link--instagram { background: var(--social-instagram); }
+.floating-social__link:active { transform: scale(.92); }
+.floating-social :focus-visible { outline: 3px solid #216869; outline-offset: 2px; }
+.floating-social [hidden] { display: none !important; }
+.floating-social.is-enhanced .floating-social__links {
+    position: absolute; right: 0; bottom: 0;
+    opacity: 0; transform: scale(.8); transform-origin: bottom right;
+    visibility: hidden; pointer-events: none;
+    transition: opacity .25s, transform .25s, visibility .25s;
+}
+.floating-social.is-expanded .floating-social__links {
+    opacity: 1; transform: scale(1); visibility: visible; pointer-events: auto;
+}
+.floating-social.is-expanded .floating-social__toggle { transform: translateX(-112px); }
+.floating-social__toggle { transition: transform .25s ease; }
+body:has(.floating-social) .footer { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+    .floating-social * { transition: none !important; }
+}
+.floating-social.is-expanded .floating-social__toggle { width: 44px; padding: 0; }
+.floating-social.is-expanded:has(.floating-social__link:only-child) .floating-social__toggle { transform: translateX(-60px); }

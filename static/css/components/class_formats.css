@@ -1,0 +1,166 @@
+/* ==========================================================================
+   CLASS FORMATS SECTION
+   ========================================================================== */
+
+.formats-section {
+    background: var(--cream);
+    padding: 90px 0;
+}
+
+.formats-section .section-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 50px;
+}
+
+.formats-section .section-head p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.formats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.format-card {
+    position: relative;
+    padding: 35px;
+    border-radius: 20px;
+    min-height: 370px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.format-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(16, 43, 72, 0.10);
+}
+
+/* Individual Class Card Accent */
+.format-card.individual {
+    background: #f4efdf;
+    border-color: #e8dfc9;
+}
+
+/* Duo Class Card Accent */
+.format-card.duo {
+    background: #eaf2f2;
+    border-color: #d1e2e2;
+}
+
+.format-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.format-number {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--gold-primary);
+    font-weight: 700;
+}
+
+.format-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--teal-accent);
+    font-size: 22px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.format-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold-primary);
+    margin-bottom: 12px;
+}
+
+.format-card h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(23px, 2.5vw, 30px);
+    line-height: 1.25;
+    color: var(--teal-accent);
+    margin: 0 0 16px;
+    font-weight: 700;
+}
+
+.format-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin: 0;
+    max-width: 440px;
+}
+
+.format-divider {
+    height: 1px;
+    background: var(--panel-border);
+    margin: 28px 0 20px;
+}
+
+.format-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.format-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal-accent);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.format-arrow {
+    font-size: 22px;
+    color: var(--gold-primary);
+    transition: transform 0.3s ease;
+}
+
+.format-card:hover .format-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* Responsive Viewports */
+@media (max-width: 700px) {
+    .formats-section {
+        padding: 65px 0;
+    }
+
+    .formats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .format-card {
+        min-height: 340px;
+        padding: 27px;
+    }
+
+    .formats-section .section-head {
+        margin-bottom: 35px;
+    }
+}
+
+

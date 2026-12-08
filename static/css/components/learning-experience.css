@@ -1,0 +1,28 @@
+/* Homepage learning journey, layered over existing visual harmony. */
+.tune-harmony #courses,.tune-harmony #formats,.tune-harmony #tuition-inquiry,.tune-harmony #book-demo {background:transparent;scroll-margin-top:110px}
+#courses .course-interactive-grid {gap:clamp(16px,2.5vw,28px);perspective:1000px}
+#courses .course-3d-card {min-width:0;padding:clamp(20px,3vw,32px);border:1px solid #d8c9a4;background:linear-gradient(145deg,#fffdf7,#f5efdf);box-shadow:0 7px 0 #e3d9c0,0 15px 28px #102b4810;transform:translateY(0);transition:transform .45s,box-shadow .45s}
+#courses .course-3d-card:nth-child(even){background:linear-gradient(145deg,#fffdf7,#eaf1ed);border-color:#b9ceca;box-shadow:0 7px 0 #d2e1dc,0 15px 28px #102b4810}
+#courses .card-inner{display:flex;flex-direction:column;flex:1;min-width:0}
+#courses .card-header{min-height:48px;justify-content:flex-end;margin-bottom:14px}
+#courses .featured-tag{position:static;margin-right:auto;color:#216869;background:#e4ece5;letter-spacing:.5px}
+#courses .card-footer{margin-top:auto}
+#courses .highlight-pill{white-space:normal;max-width:100%;overflow-wrap:anywhere;background:#fffdf7aa}
+#courses .enquire-btn,.learning-format-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:#216869;font-weight:700;text-transform:none;letter-spacing:0}
+#formats .format-card{min-height:0;padding:clamp(20px,3vw,32px);box-shadow:0 6px 0 #d9d5c333,0 12px 25px #102b480b;transform:translateY(0)}
+#formats .format-top{gap:12px;margin-bottom:18px}
+#formats .format-icon{flex-shrink:0}
+#formats .format-label{color:#80652d}
+.learning-format-link{margin-top:18px;border-top:1px solid #b99a5755;padding-top:8px;font-size:14px}
+.learning-fee-panel,.learning-booking-panel{position:relative;max-width:780px;margin:auto;text-align:center;padding:clamp(24px,5vw,48px);border:1px solid #d8c9a4;border-radius:24px;background:#fffdf7c9;box-shadow:0 12px 32px #102b480b}
+.learning-fee-panel p,.learning-booking-panel p{max-width:560px;margin:0 auto 22px;line-height:1.75}
+.learning-outline,.learning-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border:1px solid #216869;border-radius:30px;font-weight:700;font-size:14px;color:#216869;text-align:center}
+.learning-booking-panel{max-width:940px;background:radial-gradient(ellipse at 50% 0%,#e1ece4,#fbf8ef 72%);overflow:hidden}
+.learning-booking-note{display:block;font:42px Georgia;color:#987a3d;line-height:1;margin-bottom:12px}
+.learning-primary{background:#216869;color:#fffdf7}
+.learning-primary:focus-visible,.learning-outline:focus-visible,.learning-format-link:focus-visible,#courses .enquire-btn:focus-visible{outline:2px solid #216869;outline-offset:4px}
+.tune-harmony .footer{background:#f4efdf;padding-bottom:90px}
+.tune-harmony .float{bottom:max(16px,env(safe-area-inset-bottom));right:16px}
+@media(hover:hover) and (pointer:fine){#courses .course-3d-card:hover,#formats .format-card:hover{transform:translateY(-5px) rotateX(1deg)}}
+@media(max-width:700px){#courses .course-3d-card,#formats .format-card{border-radius:16px}.learning-fee-panel,.learning-booking-panel{border-radius:18px}.learning-outline,.learning-primary{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#courses .course-3d-card,#formats .format-card{transition:none;transform:none!important}}

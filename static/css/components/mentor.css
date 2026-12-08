@@ -1,0 +1,74 @@
+/* About Section */
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 38px;
+    align-items: center;
+}
+
+.faculty-photo-wrap {
+    position: relative;
+    max-width: 380px;
+    margin: auto;
+}
+
+.faculty-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 7px solid var(--white);
+    box-shadow: 0 15px 35px rgba(16, 43, 72, 0.12);
+}
+
+.faculty-photo-caption {
+    text-align: center;
+    margin-top: 14px;
+    font: 18px var(--font-serif);
+    color: var(--navy);
+}
+
+.faculty-photo-caption strong {
+    color: var(--teal-accent);
+}
+
+.about-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.about-panel h3 {
+    font: 26px var(--font-serif);
+    color: var(--teal-accent);
+    font-weight: 700;
+    margin: 0;
+}
+
+.role {
+    color: var(--gold-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.credentials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.credential {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    border-left: 3px solid var(--gold-primary);
+}
+
+

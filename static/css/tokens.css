@@ -1,0 +1,22 @@
+/* ==========================================================================
+   TUNE INTO TALENT - DESIGN SYSTEM & SECTION STYLES
+   ========================================================================== */
+
+/* Global Variables */
+:root {
+    --navy: #102b48;
+    --teal-accent: #2d7779;
+    --gold-primary: #b99a57;
+    --cream: #fbf8ef;
+    --cream-light: #fbf8ef;
+    --ink: #233344;
+    --muted: #687582;
+    --white: #ffffff;
+    --panel-bg: #f4efdf;
+    --panel-border: #e8dfc9;
+    --gold-glow: rgba(185, 154, 87, 0.35);
+    --font-serif: Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', Arial, sans-serif;
+    --transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+

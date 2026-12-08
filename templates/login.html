@@ -45,14 +45,15 @@
 
         <!-- Login Form -->
         <form action="{{ url_for('login') }}" method="POST" class="space-y-6">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
             <div>
-                <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Username</label>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Phone number</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 text-sm">
                         <i class="fa-solid fa-user"></i>
                     </span>
-                    <input type="text" id="username" name="username" required 
-                           placeholder="Enter your username"
+                    <input type="tel" autocomplete="username" id="phone" name="phone" required 
+                           placeholder="Enter your phone"
                            class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-amber-500 focus:outline-none transition-colors">
                 </div>
             </div>
@@ -63,7 +64,7 @@
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 text-sm">
                         <i class="fa-solid fa-lock"></i>
                     </span>
-                    <input type="password" id="password" name="password" required 
+                    <input type="password" autocomplete="current-password" id="password" name="password" required 
                            placeholder="Enter your password"
                            class="w-full bg-slate-900 border border-slate-700 text-amber-50 rounded-xl pl-10 pr-4 py-3 text-sm focus:border-amber-500 focus:outline-none transition-colors">
                 </div>
