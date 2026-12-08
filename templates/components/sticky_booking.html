@@ -1,22 +1,22 @@
 {% if whatsapp_phone or instagram_url %}
 <nav class="floating-social" aria-label="Social and demo enquiries">
     <button type="button" class="floating-social__toggle" aria-expanded="false" aria-controls="floating-social-links" aria-label="Open social links" hidden>
-        {% if whatsapp_phone %}<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>{% endif %}
-        {% if instagram_url %}<i class="fa-brands fa-instagram" aria-hidden="true"></i>{% endif %}
+        {% if whatsapp_phone %}<svg class="site-icon fa-brands fa-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.7a9 9 0 0 1-13.3 7.9L3 21l1.4-4.6A9 9 0 1 1 21 11.7Z M8.1 7.2c-.8 0-1.5 1-1.5 2.1 0 3.5 4.6 7.7 8 7.7 1.2 0 2.2-.8 2.2-1.6l-2.8-1.4-1.2 1.1c-1.8-.7-3.3-2.2-4-4l1-1.1-1.2-2.8Z"/></svg>{% endif %}
+        {% if instagram_url %}<svg class="site-icon fa-brands fa-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.5 6.5h.01"/></svg>{% endif %}
     </button>
     <div class="floating-social__links" id="floating-social-links">
     {% if whatsapp_phone %}
     <a class="floating-social__link floating-social__link--whatsapp"
        href="https://wa.me/{{ whatsapp_phone }}?text=Hello%20Vaishali%20Ma%27am%2C%20I%20would%20like%20to%20enquire%20about%20a%20Demo%20Class%21"
        target="_blank" rel="noopener noreferrer" aria-label="Request a demo class on WhatsApp" title="Request a demo class">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <svg class="site-icon fa-brands fa-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.7a9 9 0 0 1-13.3 7.9L3 21l1.4-4.6A9 9 0 1 1 21 11.7Z M8.1 7.2c-.8 0-1.5 1-1.5 2.1 0 3.5 4.6 7.7 8 7.7 1.2 0 2.2-.8 2.2-1.6l-2.8-1.4-1.2 1.1c-1.8-.7-3.3-2.2-4-4l1-1.1-1.2-2.8Z"/></svg>
     </a>
     {% endif %}
     {% if instagram_url %}
     <a class="floating-social__link floating-social__link--instagram"
        href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer"
        aria-label="Visit Tune Into Talent on Instagram" title="Visit Instagram">
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        <svg class="site-icon fa-brands fa-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.5 6.5h.01"/></svg>
     </a>
     {% endif %}
     </div>

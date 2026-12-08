@@ -1,10 +1,11 @@
 export const harmonySettings = Object.freeze({ sideMotion: true });
 export function initVisualHarmony() {
-    document.body.classList.add('tune-harmony');
     const nav = document.querySelector('.navbar-sticky');
-    const update = () => nav?.classList.toggle('harmony-scrolled', window.scrollY > 12);
-    window.addEventListener('scroll', update, {passive:true});
-    update();
+    let frame = 0;
+    const update = () => { frame = 0; const scrolled = window.scrollY > 12; nav?.classList.toggle('harmony-scrolled', scrolled); };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, {passive:true});
+    schedule();
     if (!harmonySettings.sideMotion) return;
     for (const side of ['left','right']) {
         const edge = document.createElement('div');

@@ -7,26 +7,28 @@
     <title>Tune Into Talent | Online Vocal Classes</title>
     <meta name="description" content="Explore online vocal classes, Carnatic music, voice culture and personalized music training at Tune Into Talent.">
     <meta name="theme-color" content="#fbf8ef">
-    <link rel="icon" href="{{ url_for('static', filename='tune_into_talent_logo.jpg') }}" type="image/jpeg">
+    <link rel="icon" href="{{ url_for('static', filename='tune_into_talent_logo.webp') }}" type="image/webp">
 
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dist/tailwind.min.css') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"></noscript>
 
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 
     <!-- Custom CSS File -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dist/site.bundle.css') }}">
 </head>
 
-<body class="antialiased">
+<body class="antialiased tune-harmony">
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
     {% include "components/navbar.html" %}

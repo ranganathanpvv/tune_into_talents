@@ -4,13 +4,15 @@ export function initSwaraWaves(section) {
     const ctx = canvas?.getContext('2d');
     if (!ctx || !settings.enabled) return () => {};
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = true, frame = 0, pitch = 0, pulse = 0, last = 0, elapsed = 0;
+    let visible = !('IntersectionObserver' in window), frame = 0, pitch = 0, pulse = 0, last = 0, elapsed = 0;
     function allowed() { return visible && !document.hidden && !reduced.matches; }
     function draw(time) {
         frame = 0;
+        if (!visible || document.hidden) return;
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
         const compact = w <= 600;
+        if (compact && last && time-last < 32 && allowed()) { frame=requestAnimationFrame(draw); return; }
         const layers = compact ? Math.min(settings.layers, 16) : settings.layers;
         const step = compact ? 7 : 5;
         const d = Math.min(devicePixelRatio || 1, settings.maxPixelRatio);

@@ -9,3 +9,11 @@
 .voice-audio { max-width: 100%; }
 @media (max-width: 420px) { .swara-keys { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } .tune-harmony .harmony-edge svg { animation: none !important; } }
+
+/* Readable gold and self-contained homepage icons. */
+.tune-harmony { --gold-text: #765b26; }
+.tune-harmony .brand-tagline, .tune-harmony .credential-gold, .tune-harmony .role { color: var(--gold-text); }
+.tune-harmony .cta-btn-demo { background-color: #765b26; }
+.tune-harmony .cta-btn-demo:hover { background-color: #62491d; }
+.site-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; flex-shrink: 0; }
+.cinematic-hero h1 em { color: #765b26; }

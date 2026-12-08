@@ -16,6 +16,7 @@ if (dock) {
     dock.classList.add('is-enhanced');
     setExpanded(false);
     toggle.addEventListener('click', () => setExpanded(!dock.classList.contains('is-expanded')));
+    dock.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && matchMedia('(hover: hover) and (pointer: fine)').matches) setExpanded(true); });
     document.addEventListener('click', event => { if (!dock.contains(event.target)) setExpanded(false); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && dock.classList.contains('is-expanded')) { setExpanded(false); toggle.focus({preventScroll:true}); } });
     window.addEventListener('scroll', () => { if (dock.classList.contains('is-expanded')) setExpanded(false); }, {passive:true});

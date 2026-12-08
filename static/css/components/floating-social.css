@@ -58,3 +58,10 @@ body:has(.floating-social) .footer { padding-bottom: calc(80px + env(safe-area-i
 }
 .floating-social.is-expanded .floating-social__toggle { width: 44px; padding: 0; }
 .floating-social.is-expanded:has(.floating-social__link:only-child) .floating-social__toggle { transform: translateX(-60px); }
+
+/* SVG descendants must not intercept the collapsed button hit area. */
+.floating-social__toggle > * { pointer-events: none; }
+.floating-social__toggle { position: relative; z-index: 1; }
+.floating-social.is-expanded .floating-social__links { z-index: 2; }
+.floating-social__toggle .site-icon, .floating-social__link .site-icon { width: 23px; height: 23px; }
+.floating-social.is-enhanced:not(.is-expanded) .floating-social__links { visibility: hidden; pointer-events: none; }

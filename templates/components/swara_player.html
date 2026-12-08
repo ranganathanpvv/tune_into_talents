@@ -14,7 +14,7 @@
         <div class="swara-display" aria-hidden="true">Sa</div>
         <div class="swara-keys" role="group" aria-label="Play a musical note">
             {% for note in ['Sa', 'Ri', 'Ga', 'Ma', 'Pa', 'Da', 'Ni', 'Sa'] %}
-            <button type="button" data-swara="{{ loop.index0 }}" aria-label="Play {{ note }}{% if loop.last %}, upper octave{% endif %}" aria-pressed="false" disabled>{{ note }}{% if loop.last %}<span aria-hidden="true">&#775;</span>{% endif %}</button>
+            <button type="button" data-swara="{{ loop.index0 }}" aria-label="Play {{ note }}{% if loop.last %}&#775;, upper octave{% endif %}" aria-pressed="false" disabled>{{ note }}{% if loop.last %}<span aria-hidden="true">&#775;</span>{% endif %}</button>
             {% endfor %}
         </div>
         <p class="swara-status" role="status">Music begins with a single note.</p>
