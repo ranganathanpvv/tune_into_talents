@@ -1,13 +1,54 @@
 import os
+import secrets
+import hmac
+import re
+from urllib.parse import urlparse
+from flask import abort
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 import libsql_client
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
 from werkzeug.utils import secure_filename
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import check_password_hash
 from config import Config
 
 app = Flask(__name__)
 app.config.from_object(Config)
 Config.init_app(app)
+
+limiter = Limiter(get_remote_address, app=app, storage_uri=os.getenv('RATELIMIT_STORAGE_URI', 'memory://'))
+
+def csrf_token():
+    if '_csrf' not in session:
+        session['_csrf'] = secrets.token_urlsafe(32)
+    return session['_csrf']
+
+app.jinja_env.globals['csrf_token'] = csrf_token
+
+@app.before_request
+def protect_admin_forms():
+    if request.path.startswith('/admin/') and request.method == 'POST':
+        expected = session.get('_csrf', '')
+        supplied = request.form.get('_csrf', '')
+        if not expected or not hmac.compare_digest(expected.encode(), supplied.encode()):
+            abort(400)
+
+@app.after_request
+def security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    if request.path.startswith('/admin/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+@app.context_processor
+def social_links():
+    phone = app.config['WHATSAPP_PHONE']
+    instagram = app.config['INSTAGRAM_URL']
+    parsed = urlparse(instagram)
+    return dict(whatsapp_phone=phone if re.fullmatch(r'[1-9][0-9]{7,14}', phone) else '',
+                instagram_url=instagram if parsed.scheme == 'https' and parsed.netloc in ('www.instagram.com', 'instagram.com') and parsed.path.strip('/') else '')
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'mp4', 'webm', 'mov'}
 
@@ -71,38 +112,32 @@ def calculate_fee():
 # ----------------- ADMIN ROUTES ----------------- #
 
 @app.route('/admin/login', methods=['GET', 'POST'])
+@limiter.limit('5 per minute; 20 per hour', methods=['POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-
-        client = get_db()
-        result = client.execute('SELECT * FROM users WHERE username = ?', [username])
-        client.close()
-
-        if result.rows:
-            user = result.rows[0]
-            if check_password_hash(user['password_hash'], password):
-                session['tutor_id'] = user['id']
-                session['username'] = user['username']
-                flash('Logged in successfully!', 'success')
-                return redirect(url_for('manage_formats'))
-
-        flash('Invalid username or password.', 'danger')
-
+        phone = request.form.get('phone', '').strip()
+        password = request.form.get('password', '')
+        valid_phone = hmac.compare_digest(phone.encode(), app.config['ADMIN_PHONE'].encode())
+        valid_password = len(password) <= 1024 and check_password_hash(app.config['ADMIN_PASSWORD_HASH'], password)
+        if valid_phone and valid_password:
+            session.clear()
+            session['tutor_id'] = 'env-admin'
+            session['username'] = 'Tutor'
+            session.permanent = True
+            flash('Logged in successfully!', 'success')
+            return redirect(url_for('manage_formats'))
+        flash('Invalid phone number or password.', 'danger')
     return render_template('login.html')
 
-
-@app.route('/admin/logout')
+@app.route('/admin/logout', methods=['POST'])
 def logout():
     session.clear()
     flash('Logged out successfully.', 'info')
     return redirect(url_for('home'))
 
-
 @app.route('/admin/formats', methods=['GET', 'POST'])
 def manage_formats():
-    if 'tutor_id' not in session:
+    if session.get('tutor_id') != 'env-admin':
         return redirect(url_for('login'))
 
     client = get_db()
@@ -132,7 +167,7 @@ def manage_formats():
 
 @app.route('/admin/upload-media', methods=['POST'])
 def upload_media():
-    if 'tutor_id' not in session:
+    if session.get('tutor_id') != 'env-admin':
         return jsonify({'error': 'Unauthorized'}), 401
 
     if 'file' not in request.files:
@@ -168,4 +203,4 @@ def upload_media():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)

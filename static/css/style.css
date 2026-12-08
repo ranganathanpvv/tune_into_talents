@@ -146,6 +146,18 @@ a {
     font-size: 14px;
 }
 
+.mobile-nav-link.mobile-nav-link-book {
+    background: #216869;
+    color: #ffffff;
+    border: 1px solid #216869;
+    font-weight: 600;
+}
+
+.mobile-nav-link.mobile-nav-link-book:hover {
+    background: #194f50;
+    color: #ffffff;
+}
+
 /* Hero Section */
 .hero-container {
     padding: 50px 0 70px;
@@ -235,7 +247,7 @@ a {
 .btn {
     display: inline-block;
     background: transparent;
-    color: var(--white);
+    /* color: var(--white); */
     padding: 12px 22px;
     border-radius: 30px;
     font-size: 13px;

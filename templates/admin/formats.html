@@ -48,9 +48,7 @@
                     <a href="{{ url_for('home') }}" target="_blank" class="nav-link flex items-center gap-1.5">
                         <i class="fa-solid fa-globe"></i> View Live Site
                     </a>
-                    <a href="{{ url_for('logout') }}" class="btn secondary text-xs py-2 px-4">
-                        Logout
-                    </a>
+                    <form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button type="submit" class="btn secondary text-xs py-2 px-4">Logout</button></form>
                 </div>
 
             </div>
@@ -84,6 +82,7 @@
                     <p class="text-xs text-[#687582] mb-6">Create a new learning structure and tuition fee configuration in Turso database.</p>
 
                     <form action="{{ url_for('manage_formats') }}" method="POST" class="space-y-4">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                         <div>
                             <label class="block text-xs font-bold uppercase text-[#102b48] mb-1">Format Title</label>
                             <input type="text" name="title" required placeholder="e.g., 1-on-1 Individual Class"
@@ -147,6 +146,7 @@
                     <p class="text-xs text-[#687582] mb-6">Add media files directly to the student performance showcase gallery.</p>
 
                     <form action="{{ url_for('upload_media') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
                         <div>
                             <label class="block text-xs font-bold uppercase text-[#102b48] mb-1">Media Title</label>
                             <input type="text" name="title" required placeholder="e.g., Annual Student Recital"
