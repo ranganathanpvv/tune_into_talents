@@ -26,6 +26,7 @@
 
     <!-- Custom CSS File -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dist/site.bundle.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/journey-v3.css') }}">
 </head>
 
 <body class="antialiased tune-harmony">
@@ -33,12 +34,10 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     {% include "components/navbar.html" %}
     <main id="main-content" tabindex="-1">
-    {% include "components/hero.html" %}
-    {% include "components/swara_player.html" %}
-    {% include "components/mentor_profile.html" %}
+    <div class="journey-v3">
+    {% include "components/journey_v3.html" %}
+    </div>
     {% include "components/voice_player.html" %}
-    {% include "components/courses.html" %}
-    {% include "components/class_formats.html" %}
     {% include "components/gallery_legacy.html" %}
     {% include "components/tuition_inquiry.html" %}
     {% include "components/final_booking.html" %}
@@ -46,8 +45,8 @@
     {% include "components/footer.html" %}
     {% include "components/sticky_booking.html" %}
     <!-- External Modular JavaScript File -->
-    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
-    <script type="module" src="{{ url_for('static', filename='js/animations/learning-motion.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/journey-entry.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/journey-v3.js') }}"></script>
 </body>
 
 </html>
